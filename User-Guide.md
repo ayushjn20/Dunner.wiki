@@ -17,19 +17,19 @@ It could look like as follows,
           - ["npm", "install"]
       - image: mvn
         commands:
-          - ["mvn", "--version"]
-      - image: mvn
-        commands:
-          - ["node", "--version"]
+          - ["mvn", "package"]
     ```
-    Have a look at [__How to write a Dunner file?__](https://github.com/leopardslab/Dunner/wiki/User-Guide#) to know about more complex examples of creating tasks for Dunner.
+    Have a look at [__How to write a Dunner file?__](#how-to-write-a-dunner-file) to know about more complex examples of creating tasks for Dunner.
     
-    **NOTE**: If you have created a YAML file with a different name, pass a flag `-t` with filename as the argument.
-
-3. Now you can run a task with Dunner as follows,
+1. Now you can run a task with Dunner as follows,
     ```bash
     $ Dunner do publish
     ```
+    **NOTE**: If you have created a YAML file with a different name, pass a flag `-t` with filename as the argument. Example,
+    ```bash
+    $ Dunner do publish -t task.yml
+    ```
+
 **NOTE**: Your source code will be mounted to a directory called `/dunner` in the task containers and will be the working directory by default. If you want to change the working directory of the container, define it in the `dir` field of that corresponding step.
 
 ---
@@ -82,7 +82,7 @@ build:
 
 
 ## Exporting environment variables
-Environment variables need to be explicitly defined which are to be exported in the containers. Those can also be fetched from host environment variables, or values can be defined in the `.env` file. More in Advanced Usage section. 
+Environment variables need to be explicitly defined which are to be exported in the containers. Those can also be fetched from host environment variables, or values can be defined in the `.env` file. More in [Dotenv file](#dotenv-file) section.
 
 **Example**:
 ```yaml
